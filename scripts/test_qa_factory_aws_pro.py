@@ -185,7 +185,8 @@ class FactoryProofTests(unittest.TestCase):
                        GITHUB_REF="refs/heads/main")
             self.assertEqual(proof.admit(env), "10-1")
             for key, val in (("GITHUB_REF", "refs/heads/topic"), ("GITHUB_EVENT_NAME", "pull_request"),
-                             ("GITHUB_REF_PROTECTED", "false"), ("QA_FACTORY_REPOSITORY_ID", "12")):
+                             ("GITHUB_REF_PROTECTED", "false"), ("QA_FACTORY_REPOSITORY_ID", "12"),
+                             ("RUNNER_ENVIRONMENT", "self-hosted"), ("GITHUB_REPOSITORY_ID", "102")):
                 with self.assertRaises(qa.SuiteFailure):
                     proof.admit({**env, key: val})
             event.write_text(json.dumps({"repository": {"private": False, "id": 101}}))
