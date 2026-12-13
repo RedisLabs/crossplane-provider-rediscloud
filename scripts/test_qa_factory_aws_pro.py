@@ -19,6 +19,7 @@ class FactoryPair:
         self.requests = []
         self.events = []
         self.source = ["192.0.2.7/32"]
+        self.acl_reads = {}
         self.lose_parent = False
         self.sibling = False
         self.wrong_child = False
@@ -100,7 +101,8 @@ class FactoryPair:
     def run(self):
         # Real qa_live helpers and actual orchestration, just fake network/kubectl operations.
         self.list_fixed_subscriptions_checked = Mock(return_value=[])
-        self.list_acl_rules = self.list_acl_roles = self.list_acl_users = Mock(return_value=[])
+        for resource in ("rules", "roles", "users"):
+            setattr(self, "list_acl_" + resource, self.acl_reads.get(resource, Mock(return_value=[])))
         self.install_provider_config = Mock()
         self.record_controller_evidence = Mock()
         deps = qa.Deps(self, self, "123-1")
@@ -166,6 +168,16 @@ class FactoryProofTests(unittest.TestCase):
                     p.run()
                 self.assertEqual(p.requests.count("delete-" + qa.SUBSCRIPTION), 1)
                 self.assertEqual(p.events, ["uid-" + qa.DATABASE])
+
+    def test_final_inventory_detects_residual_acl_after_both_crs_are_gone(self):
+        for resource in ("rules", "roles", "users"):
+            with self.subTest(resource=resource):
+                p = FactoryPair()
+                p.acl_reads[resource] = Mock(side_effect=[[], [{"id": 77, "name": "leftover"}]])
+                with self.assertRaisesRegex(qa.SuiteFailure, "final account inventory differs"):
+                    p.run()
+                self.assertEqual(p.events, ["uid-" + qa.DATABASE, "uid-" + qa.SUBSCRIPTION])
+                self.assertEqual(p.acl_reads[resource].call_count, 2)
 
     def test_cidr_mismatch_fails_even_after_clean_teardown(self):
         p = FactoryPair()
