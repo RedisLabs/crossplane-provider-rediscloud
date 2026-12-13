@@ -234,10 +234,10 @@ class TrackReleaseTest(unittest.TestCase):
         self.assertEqual(snap["CROSSPLANE_VERSION"], "2.4.3")
         self.assertEqual(snap["TERRAFORM_VERSION"], "1.5.7")
         self.assertEqual(snap["go"], "1.26.8")
-        self.assertEqual(snap["toolchain"], "go1.26.10")
+        self.assertEqual(snap["toolchain"], "go1.26.12")
         self.assertEqual(snap["upjet"], "v2.5.1")
         self.assertEqual(snap["crossplane-runtime"], "v2.4.0")
-        self.assertEqual(snap["ci.GO_VERSION"], "1.26")
+        self.assertEqual(snap["ci.GO_VERSION"], "1.26.12")
         uptest = (REPO / ".github/workflows/uptest-trigger.yaml").read_text()
         self.assertEqual(snap["uptest.GO_VERSION"], track.workflow_env(uptest, "GO_VERSION"))
 

@@ -10,7 +10,7 @@ on:
 
 env:
   # Common versions
-  GO_VERSION: '1.26'
+  GO_VERSION: '1.26.12'
   GOLANGCI_VERSION: 'v2.15.0'
   DOCKER_BUILDX_VERSION: 'v0.8.2'
 
@@ -252,7 +252,20 @@ jobs:
           python3 - <<'PYCODE'
           from acceptance.go_test_receipts import run_selected
           root = "TestPSCServiceLookupIdentityRecovery"
-          run_selected("./internal/controller/lookup", (root, root + "/initial", root + "/missing_id", root + "/zero_id", root + "/recovery", "TestPSCServiceLookupMissingTaskIDPanics"))
+          run_selected("./internal/controller/lookup", (root, root + "/initial", root + "/missing_id", root + "/zero_id", root + "/recovery", "TestPSCServiceMalformedTaskRecovery", "TestPSCServiceMalformedTaskRecovery/initial", "TestPSCServiceMalformedTaskRecovery/missing_task_id", "TestPSCServiceMalformedTaskRecovery/recovery_one", "TestPSCServiceMalformedTaskRecovery/missing_resource", "TestPSCServiceMalformedTaskRecovery/recovery_two", "TestSafePSCReadDiscardsPanic", "TestSafePSCReadPreservesError"))
+          PYCODE
+
+      - name: Verify PSC endpoint malformed task recovery
+        run: |
+          python3 - <<'PYCODE'
+          from acceptance.go_test_receipts import run_selected
+          root = "TestPSCEndpointsMalformedTaskRecovery"
+          steps = ("initial", "list_missing_task", "list_recovery_one", "list_missing_resource", "list_recovery_two", "script_missing_task", "script_recovery_one", "script_missing_resource", "script_recovery_two", "list_http_error", "http_recovery")
+          names = [root]
+          for scope in ("pro", "active_active"):
+              names.append(root + "/" + scope)
+              names.extend(root + "/" + scope + "/" + step for step in steps)
+          run_selected("./internal/controller/lookup", tuple(names))
           PYCODE
 
       - name: Verify ACL HTTP failure recovery
@@ -317,7 +330,7 @@ jobs:
           python3 - <<'PY'
           from acceptance.go_test_receipts import run_selected
           root = "TestPSCEndpointsParentIdentity"
-          names = (root,) + tuple(f"{root}/{kind}/{case}" for kind in ("pro", "active_active") for case in ("initial", "mismatch", "nil_endpoint", "after_nil", "duplicate_endpoint", "after_duplicate", "missing_endpoint_id", "after_missing_id", "missing_optional_id", "recovery"))
+          names = (root,) + tuple(f"{root}/{kind}/{case}" for kind in ("pro", "active_active") for case in ("initial", "empty_endpoints", "after_empty", "mismatch", "nil_endpoint", "after_nil", "duplicate_endpoint", "after_duplicate", "missing_endpoint_id", "after_missing_id", "missing_optional_id", "recovery"))
           run_selected("./internal/controller/lookup", names)
           PY
 

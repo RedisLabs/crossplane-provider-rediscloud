@@ -134,7 +134,7 @@ pull-docs:
 	@git -C "$(WORK_DIR)/$(TERRAFORM_PROVIDER_SOURCE)" sparse-checkout set "$(TERRAFORM_DOCS_PATH)"
 
 # Upjet shells out to goimports. Match the golang.org/x/tools version in go.mod.
-GOIMPORTS_VERSION ?= 0.51.0
+GOIMPORTS_VERSION ?= 0.52.0
 GOIMPORTS := $(TOOLS_HOST_DIR)/goimports
 
 $(GOIMPORTS):
