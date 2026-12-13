@@ -69,7 +69,7 @@ class GoVersionTests(unittest.TestCase):
         makefile = (REPO / "Makefile").read_text()
         trigger = publish[True]["workflow_dispatch"]["inputs"]["go-version"]["default"]
 
-        self.assertEqual(ci["env"]["GO_VERSION"], "1.26")
+        self.assertEqual(ci["env"]["GO_VERSION"], "1.26.12")
         self.assertEqual(uptest["env"]["GO_VERSION"], "1.26")
         self.assertEqual(trigger, "1.26")
         self.assertIn("GO_REQUIRED_VERSION ?= 1.26", makefile)
