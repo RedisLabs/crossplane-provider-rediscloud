@@ -1,0 +1,20 @@
+name: Factory AWS Pro harness contract
+on:
+  pull_request:
+    paths:
+      - scripts/qa_factory_aws_pro.py
+      - scripts/test_qa_factory_aws_pro.py
+      - scripts/qa_live.py
+      - .github/workflows/qa-factory-pro-contract.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4
+        with:
+          persist-credentials: false
+      - name: Exercise the private factory harness with fake Cloud and Kubernetes responses
+        run: python3 -m unittest discover -s scripts -p test_qa_factory_aws_pro.py -v
