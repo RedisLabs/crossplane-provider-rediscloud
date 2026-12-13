@@ -72,18 +72,20 @@ func TestPSCEndpointsParentIdentity(t *testing.T) { //nolint:gocyclo // Both rec
 			for _, step := range []struct {
 				name, resource string
 				ready          corev1.ConditionStatus
-				wantScript     bool
+				wantEndpoints  int
 			}{
-				{fixtureLookupInitial, pscValidEndpointResponse, corev1.ConditionTrue, true},
-				{"nil_endpoint", `{"pscServiceId":9,"endpoints":[{"id":3,"status":"active"},null]}`, corev1.ConditionFalse, false},
-				{"after_nil", pscValidEndpointResponse, corev1.ConditionTrue, true},
-				{"duplicate_endpoint", `{"pscServiceId":9,"endpoints":[{"id":3,"status":"active"},{"id":3,"status":"active"}]}`, corev1.ConditionFalse, false},
-				{"after_duplicate", pscValidEndpointResponse, corev1.ConditionTrue, true},
-				{"missing_endpoint_id", `{"pscServiceId":9,"endpoints":[{"id":3,"status":"active"},{"status":"active"}]}`, corev1.ConditionFalse, false},
-				{"after_missing_id", pscValidEndpointResponse, corev1.ConditionTrue, true},
-				{"mismatch", `{"pscServiceId":10,"endpoints":[{"id":3,"status":"active"}]}`, corev1.ConditionFalse, false},
-				{"missing_optional_id", `{"endpoints":[{"id":3,"status":"active"}]}`, corev1.ConditionTrue, true},
-				{fixtureLookupRecovery, pscValidEndpointResponse, corev1.ConditionTrue, true},
+				{fixtureLookupInitial, pscValidEndpointResponse, corev1.ConditionTrue, 1},
+				{"empty_endpoints", `{"pscServiceId":9,"endpoints":[]}`, corev1.ConditionTrue, 0},
+				{"after_empty", pscValidEndpointResponse, corev1.ConditionTrue, 1},
+				{"nil_endpoint", `{"pscServiceId":9,"endpoints":[{"id":3,"status":"active"},null]}`, corev1.ConditionFalse, 0},
+				{"after_nil", pscValidEndpointResponse, corev1.ConditionTrue, 1},
+				{"duplicate_endpoint", `{"pscServiceId":9,"endpoints":[{"id":3,"status":"active"},{"id":3,"status":"active"}]}`, corev1.ConditionFalse, 0},
+				{"after_duplicate", pscValidEndpointResponse, corev1.ConditionTrue, 1},
+				{"missing_endpoint_id", `{"pscServiceId":9,"endpoints":[{"id":3,"status":"active"},{"status":"active"}]}`, corev1.ConditionFalse, 0},
+				{"after_missing_id", pscValidEndpointResponse, corev1.ConditionTrue, 1},
+				{"mismatch", `{"pscServiceId":10,"endpoints":[{"id":3,"status":"active"}]}`, corev1.ConditionFalse, 0},
+				{"missing_optional_id", `{"endpoints":[{"id":3,"status":"active"}]}`, corev1.ConditionTrue, 1},
+				{fixtureLookupRecovery, pscValidEndpointResponse, corev1.ConditionTrue, 1},
 			} {
 				t.Run(step.name, func(t *testing.T) {
 					paths[tc.path] = taskBody{task: fixtureTaskEndpoints, resource: step.resource}
@@ -93,7 +95,7 @@ func TestPSCEndpointsParentIdentity(t *testing.T) { //nolint:gocyclo // Both rec
 						t.Fatal(err)
 					}
 					delay := requeue
-					if !step.wantScript {
+					if step.ready == corev1.ConditionFalse {
 						delay = requeueFailed
 					}
 					if result.RequeueAfter != delay {
@@ -101,7 +103,7 @@ func TestPSCEndpointsParentIdentity(t *testing.T) { //nolint:gocyclo // Both rec
 					}
 					newCalls := strings.Join(calls[before:], "\n")
 					hasScript := strings.Contains(newCalls, "/creationScripts")
-					if hasScript != step.wantScript {
+					if hasScript != (step.wantEndpoints > 0) {
 						t.Fatalf("unexpected script fetch: %s", newCalls)
 					}
 					if err := kube.Get(context.Background(), types.NamespacedName{Name: name}, tc.obj); err != nil {
@@ -111,14 +113,14 @@ func TestPSCEndpointsParentIdentity(t *testing.T) { //nolint:gocyclo // Both rec
 					if ready.Status != step.ready {
 						t.Fatalf("unexpected condition: %+v", ready)
 					}
-					if !step.wantScript {
+					if step.ready == corev1.ConditionFalse {
 						if !reflect.DeepEqual(observation, lookupv1alpha1.PrivateServiceConnectEndpointsObservation{}) {
 							t.Fatal("stale observation not cleared")
 						}
 						if ready.Message != fixtureLookupSafeError {
 							t.Fatalf("unsafe condition: %q", ready.Message)
 						}
-					} else if observation.ID != "1001/9" || len(observation.Endpoints) != 1 {
+					} else if observation.ID != "1001/9" || len(observation.Endpoints) != step.wantEndpoints {
 						t.Fatalf("unexpected observation: %+v", observation)
 					}
 				})
