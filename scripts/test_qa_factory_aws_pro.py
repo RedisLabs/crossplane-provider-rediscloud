@@ -140,6 +140,33 @@ class FactoryProofTests(unittest.TestCase):
                     p.run()
                 self.assertNotIn("delete-" + qa.SUBSCRIPTION, p.requests)
 
+    def test_parent_cleanup_requires_authenticated_account_and_exact_parent_read(self):
+        for fault in ("denied account read", "wrong account", "denied parent read"):
+            with self.subTest(fault=fault):
+                p = FactoryPair()
+                request = p.request
+                get_subscription = p.get_subscription
+
+                def account_read(method, path):
+                    if path == "/subscriptions" and "delete-" + qa.SUBSCRIPTION in p.requests:
+                        if fault == "denied account read":
+                            return 403, None
+                        if fault == "wrong account":
+                            return 200, {"accountId": "73", "subscriptions": []}
+                    return request(method, path)
+
+                def parent_read(sub):
+                    if fault == "denied parent read" and "delete-" + qa.SUBSCRIPTION in p.requests:
+                        return 403, None
+                    return get_subscription(sub)
+
+                p.request = account_read
+                p.get_subscription = parent_read
+                with self.assertRaises(qa.SuiteFailure):
+                    p.run()
+                self.assertEqual(p.requests.count("delete-" + qa.SUBSCRIPTION), 1)
+                self.assertEqual(p.events, ["uid-" + qa.DATABASE])
+
     def test_cidr_mismatch_fails_even_after_clean_teardown(self):
         p = FactoryPair()
         p.source = ["0.0.0.0/0"]
