@@ -1,6 +1,8 @@
 module github.com/RedisLabs/provider-rediscloud
 
-go 1.26.12
+go 1.26.8
+
+toolchain go1.26.12
 
 require (
 	dario.cat/mergo v1.0.2
