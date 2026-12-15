@@ -28,7 +28,7 @@ type ActivePrivateLinkInitParameters struct {
 	ShareName *string `json:"shareName,omitempty" tf:"share_name,omitempty"`
 
 	// The ID of the Active-Active Subscription to link to.  Modifying this attribute will force creation of a new resource.
-	// The ID of the Pro subscription to attach
+	// The ID of the Active-Active subscription to attach
 	// +crossplane:generate:reference:type=github.com/RedisLabs/provider-rediscloud/apis/active/v1beta1.ActiveSubscription
 	SubscriptionID *string `json:"subscriptionId,omitempty" tf:"subscription_id,omitempty"`
 
@@ -77,7 +77,7 @@ type ActivePrivateLinkObservation struct {
 	ShareName *string `json:"shareName,omitempty" tf:"share_name,omitempty"`
 
 	// The ID of the Active-Active Subscription to link to.  Modifying this attribute will force creation of a new resource.
-	// The ID of the Pro subscription to attach
+	// The ID of the Active-Active subscription to attach
 	SubscriptionID *string `json:"subscriptionId,omitempty" tf:"subscription_id,omitempty"`
 }
 
@@ -99,7 +99,7 @@ type ActivePrivateLinkParameters struct {
 	ShareName *string `json:"shareName,omitempty" tf:"share_name,omitempty"`
 
 	// The ID of the Active-Active Subscription to link to.  Modifying this attribute will force creation of a new resource.
-	// The ID of the Pro subscription to attach
+	// The ID of the Active-Active subscription to attach
 	// +crossplane:generate:reference:type=github.com/RedisLabs/provider-rediscloud/apis/active/v1beta1.ActiveSubscription
 	// +kubebuilder:validation:Optional
 	SubscriptionID *string `json:"subscriptionId,omitempty" tf:"subscription_id,omitempty"`

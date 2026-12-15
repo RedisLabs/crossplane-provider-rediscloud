@@ -397,7 +397,7 @@ type PricingParameters struct {
 
 type RegionInitParameters struct {
 
-	// Support deployment on multiple availability zones within the selected region. Default: ‘false’. Modifying this attribute will force creation of a new resource.
+	// Support deployment on multiple availability zones within the selected region. Default: ‘false’. Changing this attribute after provisioning replaces the subscription. Replacement requires creation_plan and may replace dependent database resources, destroying their data. The API cannot update this setting in place.
 	// Support deployment on multiple availability zones within the selected region
 	MultipleAvailabilityZones *bool `json:"multipleAvailabilityZones,omitempty" tf:"multiple_availability_zones,omitempty"`
 
@@ -420,7 +420,7 @@ type RegionInitParameters struct {
 
 type RegionObservation struct {
 
-	// Support deployment on multiple availability zones within the selected region. Default: ‘false’. Modifying this attribute will force creation of a new resource.
+	// Support deployment on multiple availability zones within the selected region. Default: ‘false’. Changing this attribute after provisioning replaces the subscription. Replacement requires creation_plan and may replace dependent database resources, destroying their data. The API cannot update this setting in place.
 	// Support deployment on multiple availability zones within the selected region
 	MultipleAvailabilityZones *bool `json:"multipleAvailabilityZones,omitempty" tf:"multiple_availability_zones,omitempty"`
 
@@ -447,7 +447,7 @@ type RegionObservation struct {
 
 type RegionParameters struct {
 
-	// Support deployment on multiple availability zones within the selected region. Default: ‘false’. Modifying this attribute will force creation of a new resource.
+	// Support deployment on multiple availability zones within the selected region. Default: ‘false’. Changing this attribute after provisioning replaces the subscription. Replacement requires creation_plan and may replace dependent database resources, destroying their data. The API cannot update this setting in place.
 	// Support deployment on multiple availability zones within the selected region
 	// +kubebuilder:validation:Optional
 	MultipleAvailabilityZones *bool `json:"multipleAvailabilityZones,omitempty" tf:"multiple_availability_zones,omitempty"`
