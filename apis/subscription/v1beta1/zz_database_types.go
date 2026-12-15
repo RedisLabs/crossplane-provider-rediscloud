@@ -101,10 +101,10 @@ type DatabaseInitParameters struct {
 	// Should use the external endpoint for open-source (OSS) Cluster API
 	ExternalEndpointForOssClusterAPI *bool `json:"externalEndpointForOssClusterApi,omitempty" tf:"external_endpoint_for_oss_cluster_api,omitempty"`
 
-	// List of regular expression rules to shard the database by. See
-	// the documentation on clustering for more information on the
-	// hashing policy. This cannot be set when support_oss_cluster_api is set to true.
-	// List of regular expression rules to shard the database by. See the documentation on clustering for more information on the hashing policy - https://docs.redislabs.com/latest/rc/concepts/clustering/
+	// Ordered list of regular expression rules to shard the database by.
+	// Rules are evaluated in order, and the first matching rule supplies the hash tag.
+	// This cannot be set when support_oss_cluster_api is set to true.
+	// Ordered list of regular expression rules to shard the database by. Omit, set to null, or use an empty list to preserve an existing policy. To restore Standard regex hashing, configure the built-in pair explicitly. See https://redis.io/docs/latest/operate/rc/databases/configuration/clustering/
 	HashingPolicy []*string `json:"hashingPolicy,omitempty" tf:"hashing_policy,omitempty"`
 
 	// Maximum memory usage for this specific database, including replication and other overhead Deprecated in favor of
@@ -249,10 +249,10 @@ type DatabaseObservation struct {
 	// Should use the external endpoint for open-source (OSS) Cluster API
 	ExternalEndpointForOssClusterAPI *bool `json:"externalEndpointForOssClusterApi,omitempty" tf:"external_endpoint_for_oss_cluster_api,omitempty"`
 
-	// List of regular expression rules to shard the database by. See
-	// the documentation on clustering for more information on the
-	// hashing policy. This cannot be set when support_oss_cluster_api is set to true.
-	// List of regular expression rules to shard the database by. See the documentation on clustering for more information on the hashing policy - https://docs.redislabs.com/latest/rc/concepts/clustering/
+	// Ordered list of regular expression rules to shard the database by.
+	// Rules are evaluated in order, and the first matching rule supplies the hash tag.
+	// This cannot be set when support_oss_cluster_api is set to true.
+	// Ordered list of regular expression rules to shard the database by. Omit, set to null, or use an empty list to preserve an existing policy. To restore Standard regex hashing, configure the built-in pair explicitly. See https://redis.io/docs/latest/operate/rc/databases/configuration/clustering/
 	HashingPolicy []*string `json:"hashingPolicy,omitempty" tf:"hashing_policy,omitempty"`
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -415,10 +415,10 @@ type DatabaseParameters struct {
 	// +kubebuilder:validation:Optional
 	ExternalEndpointForOssClusterAPI *bool `json:"externalEndpointForOssClusterApi,omitempty" tf:"external_endpoint_for_oss_cluster_api,omitempty"`
 
-	// List of regular expression rules to shard the database by. See
-	// the documentation on clustering for more information on the
-	// hashing policy. This cannot be set when support_oss_cluster_api is set to true.
-	// List of regular expression rules to shard the database by. See the documentation on clustering for more information on the hashing policy - https://docs.redislabs.com/latest/rc/concepts/clustering/
+	// Ordered list of regular expression rules to shard the database by.
+	// Rules are evaluated in order, and the first matching rule supplies the hash tag.
+	// This cannot be set when support_oss_cluster_api is set to true.
+	// Ordered list of regular expression rules to shard the database by. Omit, set to null, or use an empty list to preserve an existing policy. To restore Standard regex hashing, configure the built-in pair explicitly. See https://redis.io/docs/latest/operate/rc/databases/configuration/clustering/
 	// +kubebuilder:validation:Optional
 	HashingPolicy []*string `json:"hashingPolicy,omitempty" tf:"hashing_policy,omitempty"`
 

@@ -1164,7 +1164,7 @@ spec:
                             properties:
                               multipleAvailabilityZones:
                                 description: |-
-                                  Support deployment on multiple availability zones within the selected region. Default: ‘false’. Modifying this attribute will force creation of a new resource.
+                                  Support deployment on multiple availability zones within the selected region. Default: ‘false’. Changing this attribute after provisioning replaces the subscription. Replacement requires creation_plan and may replace dependent database resources, destroying their data. The API cannot update this setting in place.
                                   Support deployment on multiple availability zones within the selected region
                                 type: boolean
                               networkingDeploymentCidr:
@@ -1424,7 +1424,7 @@ spec:
                             properties:
                               multipleAvailabilityZones:
                                 description: |-
-                                  Support deployment on multiple availability zones within the selected region. Default: ‘false’. Modifying this attribute will force creation of a new resource.
+                                  Support deployment on multiple availability zones within the selected region. Default: ‘false’. Changing this attribute after provisioning replaces the subscription. Replacement requires creation_plan and may replace dependent database resources, destroying their data. The API cannot update this setting in place.
                                   Support deployment on multiple availability zones within the selected region
                                 type: boolean
                               networkingDeploymentCidr:
@@ -1772,7 +1772,7 @@ spec:
                             properties:
                               multipleAvailabilityZones:
                                 description: |-
-                                  Support deployment on multiple availability zones within the selected region. Default: ‘false’. Modifying this attribute will force creation of a new resource.
+                                  Support deployment on multiple availability zones within the selected region. Default: ‘false’. Changing this attribute after provisioning replaces the subscription. Replacement requires creation_plan and may replace dependent database resources, destroying their data. The API cannot update this setting in place.
                                   Support deployment on multiple availability zones within the selected region
                                 type: boolean
                               networkingDeploymentCidr:

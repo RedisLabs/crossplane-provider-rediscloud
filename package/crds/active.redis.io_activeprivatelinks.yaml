@@ -659,7 +659,7 @@ spec:
                   subscriptionId:
                     description: |-
                       The ID of the Active-Active Subscription to link to.  Modifying this attribute will force creation of a new resource.
-                      The ID of the Pro subscription to attach
+                      The ID of the Active-Active subscription to attach
                     type: string
                   subscriptionIdRef:
                     description: Reference to a ActiveSubscription in active to populate
@@ -784,7 +784,7 @@ spec:
                   subscriptionId:
                     description: |-
                       The ID of the Active-Active Subscription to link to.  Modifying this attribute will force creation of a new resource.
-                      The ID of the Pro subscription to attach
+                      The ID of the Active-Active subscription to attach
                     type: string
                   subscriptionIdRef:
                     description: Reference to a ActiveSubscription in active to populate
@@ -1055,7 +1055,7 @@ spec:
                   subscriptionId:
                     description: |-
                       The ID of the Active-Active Subscription to link to.  Modifying this attribute will force creation of a new resource.
-                      The ID of the Pro subscription to attach
+                      The ID of the Active-Active subscription to attach
                     type: string
                 type: object
               conditions:

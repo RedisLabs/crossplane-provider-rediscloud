@@ -1190,6 +1190,189 @@ resources:
             timeouts.delete: '- (Defaults to 10 mins) Used when destroying the subscription'
             timeouts.update: '- (Defaults to 30 mins) Used when updating the subscription'
         importStatements: []
+    rediscloud_iris_agent_memory:
+        subCategory: ""
+        description: An Iris Agent Memory store backed by an existing Redis Cloud database.
+        name: rediscloud_iris_agent_memory
+        title: rediscloud_iris_agent_memory Resource - rediscloud
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "database_id": "your-database-id",
+                  "flush_on_delete": false,
+                  "long_term_memory_ttl_seconds": 86400,
+                  "name": "application-memory"
+                }
+        argumentDocs:
+            accessible: (Boolean)
+            action: (String) Action on a match. Defaults to REDACT.
+            built_in_detectors: (Attributes) The built-in detector group. (see below for nested schema)
+            classification_api_key: (String, Sensitive, Write-only) Classification API key. Write-only; omitted from plan and state. Increment classification_api_key_version to rotate. Omit the key and its version for providers that require no credentials.
+            classification_api_key_version: (Number) Positive credential rotation version. Increment whenever classification_api_key changes.
+            classification_model: (String) Classification model.
+            classification_provider: (String) Classification provider. Changing it replaces the store, so an existing store's provider must be known during planning.
+            create: (String) A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+            created_at: (String) UTC creation timestamp.
+            custom_detectors: (Attributes) The custom detector group. (see below for nested schema)
+            custom_memory_type: (Block Set) Initial custom memory types. Retained from configuration because the store API does not return them; changes replace the store. Use the memory-type resource for ongoing CRUD. (see below for nested schema)
+            database_id: (String) Redis Cloud database ID. Changing the database replaces the store.
+            delete: (String) A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+            description: (String) What this memory type captures.
+            detectors: (Attributes Set) Selected built-in sensitive-data detectors. Leave it out to keep the current selection. An empty list clears it. (see below for nested schema)
+            egress_ips: (Set of String)
+            embedding_api_key: (String, Sensitive, Write-only) Embedding API key. Write-only; omitted from plan and state. Increment embedding_api_key_version to rotate. Omit the key and its version for providers that require no credentials.
+            embedding_api_key_version: (Number) Positive credential rotation version. Increment whenever embedding_api_key changes.
+            embedding_model: (String) Embedding model. Changing it replaces the store.
+            embedding_provider: (String) Embedding provider. Changing it replaces the store.
+            enabled: (Boolean) Enable sensitive-data exclusions.
+            endpoints: (Set of Object) API endpoints for accessing the store. Each has a url, the cloud provider and region it runs in, its egress_ips, and accessible, whether it can reach the database given those egress IPs and the database CIDR allow-list. (see below for nested schema)
+            event_count: (Attributes) Event-count trigger of the summarization. (see below for nested schema)
+            exclusions: (Attributes) Sensitive-data exclusions. Iris stores them together, so a part that you leave out keeps its current value. (see below for nested schema)
+            extraction_enabled: (Boolean) Whether extraction is enabled. The service defaults to true when a prompt is supplied.
+            extraction_interval_seconds: (Number) Interval between extraction runs in seconds.
+            extraction_prompt: (String) Prompt for extracting this memory type.
+            extraction_strategy: (String) Memory extraction strategy. Changing it replaces the store.
+            failure_message: (String) Failure message when the store is unavailable.
+            failure_occurred_at: (String) UTC timestamp of the provisioning failure.
+            field: (Block Set) Structured fields of this memory type. Immutable after creation. (see below for nested schema)
+            flush_on_delete: (Boolean) Delete short-term sessions on destroy. Long-term memories are retained.
+            id: (String) Resource identifier used for import.
+            llm_api_key: (String, Sensitive, Write-only) LLM API key. Write-only; omitted from plan and state. Increment llm_api_key_version to rotate. Omit the key and its version for providers that require no credentials.
+            llm_api_key_version: (Number) Positive credential rotation version. Increment whenever llm_api_key changes.
+            llm_model: (String) LLM model.
+            llm_provider: (String) LLM provider. Changing it replaces the store.
+            long_term_memory_ttl_seconds: (Number) Long-term memory TTL in seconds.
+            mode: (String) Ownership policy. INHERIT uses the tenant or global default.
+            name: (String) Name of the memory store.
+            ownership: (Attributes) Ownership policy of the store. Only the mode is set; Iris reports the policy that follows from it. (see below for nested schema)
+            pattern: (String) RE2 regular expression. It must not match empty text.
+            prompt: (String) Instructions describing what semantic exclusion should remove.
+            provider: (String)
+            read: (String) A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+            region: (String)
+            retain_count: (Number) Number of recent events to retain after summarization.
+            semantic: (Attributes) Semantic sensitive-data exclusions. (see below for nested schema)
+            session_summary_enabled: (Boolean) Extract session summaries into long-term memory.
+            short_memory_ttl_seconds: (Number) Short-term memory TTL in seconds.
+            source: '(String) Source of the effective ownership policy: STORE, TENANT or GLOBAL.'
+            state: (String) Provisioning state; READY means the store is usable.
+            subscription_id: (String) Database subscription ID.
+            summarization: (Attributes) Session summarization. Iris stores these settings together, so a setting that you leave out keeps its current value. (see below for nested schema)
+            threshold: (Number) Event count for session summarization. It must be greater than retain_count.
+            timeouts: (Block, Optional) (see below for nested schema)
+            trigger_strategy: (String) Session summarization trigger. EVENT_COUNT is the only supported value, and Iris uses it when this is left out.
+            type: (String) Value type.
+            update: (String) A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+            url: (String)
+        importStatements:
+            - terraform import rediscloud_iris_agent_memory.example st_11111111111111111111111111111111
+    rediscloud_iris_agent_memory_type:
+        subCategory: ""
+        description: Manages a custom memory type. Description and fields are immutable within a store. Destroy disables extraction before unregistering the type, permanently retiring its name in that store. Use a new name for a different schema. Extraction can be updated only if a strategy was configured when the type was created.
+        name: rediscloud_iris_agent_memory_type
+        title: rediscloud_iris_agent_memory_type Resource - rediscloud
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "description": "User preferences",
+                  "extraction_enabled": true,
+                  "extraction_prompt": "Extract the user's preferences.",
+                  "field": [
+                    {
+                      "description": "Preference topic",
+                      "name": "topic",
+                      "type": "STRING"
+                    }
+                  ],
+                  "name": "preferences",
+                  "store_id": "${rediscloud_iris_agent_memory.example.id}"
+                }
+              references:
+                store_id: rediscloud_iris_agent_memory.example.id
+        argumentDocs:
+            create: (String) A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+            delete: (String) A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+            description: (String) Human-readable description of what this memory type captures.
+            extraction_enabled: (Boolean) Whether extraction is active. Defaults to true when a prompt is supplied.
+            extraction_prompt: (String) Prompt for extracting memories of this type.
+            field: (Block Set) Structured fields of this memory type. Immutable after creation. (see below for nested schema)
+            id: (String) Memory-type identifier in the form <store_id>/<name>, also used for import.
+            name: |-
+                (String) Unique type name within the store. Must not collide with built-in types
+                (semantic, episodic, message, session_summary, session_summary_view).
+            read: (String) A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+            revision: (String) Opaque revision returned on reads. Server assigned; ignored on creation.
+            store_id: (String) Identifier of the parent memory store.
+            timeouts: (Block, Optional) (see below for nested schema)
+            type: (String) Value type.
+            update: (String) A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        importStatements:
+            - terraform import rediscloud_iris_agent_memory_type.example st_11111111111111111111111111111111/preferences
+    rediscloud_iris_identity_api_key:
+        subCategory: ""
+        description: Manages an API key and its permission grants through the direct Iris Identity Service API. The generated token is returned only at creation and retained in Terraform state through refresh and updates. To replace a token, create another key resource, update consumers, then delete the old resource. Import is not supported because existing tokens cannot be recovered. Removing the key from Terraform state without destroying it, for example with terraform state rm, leaves it active in Iris. Grant and action order does not matter. Constraint configuration is not supported. Keys with service-managed constraints can be refreshed, renamed and deleted with a warning. Grant-policy updates are blocked while constraints are present so Terraform cannot discard those restrictions.
+        name: rediscloud_iris_identity_api_key
+        title: rediscloud_iris_identity_api_key Resource - rediscloud
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "expires_at": 0,
+                  "grant": [
+                    {
+                      "actions": [
+                        "read",
+                        "write"
+                      ],
+                      "product": "memory",
+                      "resource_id": "${rediscloud_iris_agent_memory.example.id}",
+                      "resource_type": "mem-store"
+                    }
+                  ],
+                  "name": "application-runtime",
+                  "tenant": "your-tenant"
+                }
+              references:
+                grant.resource_id: rediscloud_iris_agent_memory.example.id
+            - name: temporary
+              manifest: |-
+                {
+                  "expires_at": "${provider::time::rfc3339_parse(\"2030-10-10T00:00:00Z\").unix}",
+                  "grant": [
+                    {
+                      "actions": [
+                        "read"
+                      ],
+                      "product": "memory",
+                      "resource_id": "${rediscloud_iris_agent_memory.example.id}",
+                      "resource_type": "mem-store"
+                    }
+                  ],
+                  "name": "temporary-access"
+                }
+              references:
+                grant.resource_id: rediscloud_iris_agent_memory.example.id
+        argumentDocs:
+            actions: (Set of String) Allowed actions for this resource.
+            create: (String) A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+            created_at: (Number) Unix timestamp, in seconds, at which Iris created the key.
+            delete: (String) A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+            expires_at: (Number) Future Unix timestamp at which Iris deletes the key; 0 or omitted means never. After expiry, configure a new future timestamp or 0 before recreating the key; Iris rejects a past timestamp at creation, and changing the expiry of an existing key to a past timestamp is rejected during planning. Fixed past timestamps are never extended automatically. To set a date, convert it with the function of the hashicorp/time provider, for example provider::time::rfc3339_parse("2030-10-10T00:00:00Z").unix.
+            grant: (Block Set) Permissions granted to the key. At least one grant is required; constraints are not supported. (see below for nested schema)
+            id: (String) Identity Service key identifier.
+            name: (String) Name of the key. Changing it updates the key in place.
+            product: (String) Lowercase Iris product without surrounding whitespace, for example memory.
+            read: (String) A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+            resource_id: (String) The exact resource identifier.
+            resource_type: (String) Lowercase product resource type without surrounding whitespace. Use mem-store for Agent Memory.
+            tenant: (String) Tenant that owns the key and all of its grants; Iris allows one tenant per key and requires every store in a grant to belong to it. Omit it to use the service default at creation. Changing it replaces the key, as does a value that is only known at apply time, because Iris cannot move a key between tenants. Case is preserved; surrounding whitespace is not allowed.
+            timeouts: (Block, Optional) (see below for nested schema)
+            token: (String, Sensitive) Generated API key token, available only at creation and retained in Terraform state. It is stored unencrypted in the state file, because sensitive only hides it from command output, so keep the state in an encrypted backend with restricted access.
+            update: (String) A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+            user_id: '(String) The user that the key acts as. Optional: a key without a user acts as no user. Changing or removing the user replaces the key. Requires API key user binding to be enabled in the deployment. Administrators can set any user; any other caller can set only their own user ID.'
+        importStatements: []
     rediscloud_private_link:
         subCategory: ""
         description: PrivateLink resource for Pro Subscription in the Redis Cloud Terraform provider.
@@ -1522,7 +1705,7 @@ resources:
             prometheus_endpoint: '- The Prometheus scrape endpoint for databases in this subscription. Use this to configure your Prometheus server to scrape metrics from your Redis Cloud databases.'
             public_endpoint_access: '- (Optional) Allow public access to databases within this subscription. When set to false, database access is restricted to private IP ranges only. Default: true.'
             redis_version: '- (Optional) The Redis version of the databases in the subscription. If omitted, the Redis version will be the default.  Deprecated: This attribute is deprecated on the subscriptions level. Please specify'
-            region.multiple_availability_zones: '- (Optional) Support deployment on multiple availability zones within the selected region. Default: ‘false’. Modifying this attribute will force creation of a new resource.'
+            region.multiple_availability_zones: '- (Optional) Support deployment on multiple availability zones within the selected region. Default: ‘false’. Changing this attribute after provisioning replaces the subscription. Replacement requires creation_plan and may replace dependent database resources, destroying their data. The API cannot update this setting in place.'
             region.networking_deployment_cidr: '- (Required) Deployment CIDR mask. The total number of bits must be 24 (x.x.x.x/24). Modifying this attribute will force creation of a new resource.'
             region.networking_vpc_id: |-
                 - (Optional) Either an existing VPC Id (already exists in the specific region) or create a new VPC
@@ -1628,12 +1811,13 @@ resources:
                 - (Optional) Should use the external endpoint for open-source (OSS) Cluster API.
                 Can only be enabled if OSS Cluster API support is enabled. Default: 'false'
             hashing_policy: |-
-                - (Optional) List of regular expression rules to shard the database by. See
-                the documentation on clustering for more information on the
-                hashing policy. This cannot be set when support_oss_cluster_api is set to true.
+                - (Optional) Ordered list of regular expression rules to shard the database by.
+                Rules are evaluated in order, and the first matching rule supplies the hash tag.
+                This cannot be set when support_oss_cluster_api is set to true.
             memory_limit_in_gb: '- (Optional -  Required if ) Maximum memory usage for this specific database, including replication and other overhead Deprecated in favor of'
             modules: '- (Optional) A list of modules objects, documented below. Don’t specify modules for DB versions 8 and above. All capabilities are bundled in the DB by default.'
             name: '- (Required) A meaningful name to identify the database'
+            "null": ', or providing [] lets Redis Cloud choose its default hashing mode.'
             password: '- (Optional) Password to access the database. If omitted (and enable_passwordless is false), a random 32 character long alphanumeric password will be automatically generated. Cannot be set when enable_passwordless is true'
             periodic_backup_path: '- (Optional) Path that will be used to store database backup files. Deprecated: Use'
             port: '- (Optional) TCP port on which the database is available - must be between 10000 and 19999. Modifying this attribute will force creation of a new resource.'
